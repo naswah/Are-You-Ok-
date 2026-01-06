@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 115 30% 95%;
+    --foreground: 220 20% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 25%;
+
+    /* Pastel blue #9dc2ee = hsl(212, 70%, 77%) */
+    --primary: 212 70% 77%;
+    --primary-foreground: 220 20% 25%;
+
+    /* Mint green #d8e7d6 = hsl(115, 30%, 87%) */
+    --secondary: 115 30% 87%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 115 30% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    /* Lavender #beb8e3 = hsl(248, 40%, 81%) */
+    --accent: 248 40% 81%;
+    --accent-foreground: 220 20% 25%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 115 30% 88%;
+    --input: 115 30% 88%;
+    --ring: 212 70% 77%;
+
+    --radius: 1rem;
+
+    /* Custom wellness colors - using new pastel palette */
+    --wellness-green: 115 30% 70%;
+    --wellness-yellow: 45 90% 60%;
+    --wellness-orange: 25 90% 55%;
+    --wellness-red: 0 70% 55%;
+    --wellness-teal: 212 70% 77%;
+    --wellness-peach: 115 30% 87%;
+    --wellness-lavender: 248 40% 81%;
+    --wellness-cream: 115 30% 95%;
+
+    /* Gradients with new pastel colors */
+    --gradient-calm: linear-gradient(135deg, hsl(212 70% 77% / 0.15), hsl(248 40% 81% / 0.15));
+    --gradient-hero: linear-gradient(180deg, hsl(115 30% 95%), hsl(212 70% 77% / 0.1));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(212 70% 77% / 0.05));
+    --gradient-warm: linear-gradient(135deg, hsl(115 30% 87% / 0.3), hsl(248 40% 81% / 0.2));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 20% 25% / 0.08);
+    --shadow-glow: 0 8px 40px -8px hsl(212 70% 77% / 0.25);
+    --shadow-card: 0 2px 12px -2px hsl(220 20% 25% / 0.06);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 30 20% 95%;
+
+    --card: 220 25% 14%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 220 25% 14%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 168 50% 50%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 20 40% 25%;
+    --secondary-foreground: 20 80% 90%;
+
+    --muted: 220 20% 20%;
+    --muted-foreground: 220 15% 60%;
+
+    --accent: 270 40% 35%;
+    --accent-foreground: 270 50% 90%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 168 50% 50%;
+
+    --gradient-calm: linear-gradient(135deg, hsl(168 50% 50% / 0.1), hsl(270 40% 35% / 0.1));
+    --gradient-hero: linear-gradient(180deg, hsl(220 25% 10%), hsl(168 50% 50% / 0.05));
+    --gradient-card: linear-gradient(145deg, hsl(220 25% 14%), hsl(168 50% 50% / 0.03));
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-calm {
+    background: var(--gradient-calm);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .wellness-card {
+    @apply bg-card rounded-2xl shadow-card p-6 transition-all duration-300;
+    background: var(--gradient-card);
+  }
+
+  .wellness-card:hover {
+    @apply shadow-glow;
+    transform: translateY(-2px);
+  }
+
+  .btn-wellness {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold text-primary-foreground transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--wellness-lavender)));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-wellness:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .btn-wellness:active {
+    transform: translateY(0);
+  }
+
+  .emoji-btn {
+    @apply flex flex-col items-center gap-2 p-4 rounded-2xl transition-all duration-300 cursor-pointer;
+    background: var(--gradient-card);
+  }
+
+  .emoji-btn:hover {
+    @apply shadow-glow;
+    transform: scale(1.05);
+  }
+
+  .emoji-btn.selected {
+    @apply ring-2 ring-primary shadow-glow;
+    background: linear-gradient(145deg, hsl(var(--primary) / 0.1), hsl(var(--wellness-lavender) / 0.1));
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+}
